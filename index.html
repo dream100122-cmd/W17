@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>喵汪星球寵物工作室｜算・查・說明</title>
+    <title>喵汪星球寵物工作室｜店面介紹・算・查・說明</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -13,244 +13,381 @@
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
-    <!-- 頂部標題與三頁切換 -->
-    <header class="bg-indigo-600 text-white shadow-md sticky top-0 z-20">
-        <div class="max-w-3xl mx-auto px-4 pt-5 pb-3">
-            <div class="text-center mb-4">
-                <h1 class="text-2xl font-bold"><i class="fa-solid fa-paw mr-2"></i>喵汪星球寵物工作室</h1>
-                <p class="text-indigo-100 text-xs mt-1">臺北市大安區健康路100號1樓 ｜ (02) 2345-6789</p>
+    <!-- 頂部導覽列 -->
+    <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between text-sm">
+            <a href="#store-info" class="font-bold text-indigo-600 flex items-center gap-2">
+                <i class="fa-solid fa-paw"></i>
+                <span>喵汪星球寵物工作室</span>
+            </a>
+            <div class="flex items-center gap-3 sm:gap-5 text-slate-600 font-medium">
+                <a href="#store-info" class="hover:text-indigo-600 transition">店面介紹</a>
+                <a href="#tools-hub" class="hover:text-indigo-600 transition">算・查・說明</a>
+                <a href="#health-care" class="hover:text-indigo-600 transition">衛教專區</a>
+                <a href="#price-list" class="hover:text-indigo-600 transition">價目表</a>
             </div>
-            <div class="grid grid-cols-3 gap-2 bg-indigo-700/60 p-1 rounded-xl text-sm font-medium">
-                <button onclick="switchTab('calc')" id="tab-calc" class="py-2 rounded-lg bg-white text-indigo-600 shadow-sm transition">
-                    <i class="fa-solid fa-calculator mr-1"></i>算｜價格試算
-                </button>
-                <button onclick="switchTab('lookup')" id="tab-lookup" class="py-2 rounded-lg text-white hover:bg-indigo-500/50 transition">
-                    <i class="fa-solid fa-magnifying-glass mr-1"></i>查｜禁食查詢
-                </button>
-                <button onclick="switchTab('text')" id="tab-text" class="py-2 rounded-lg text-white hover:bg-indigo-500/50 transition">
-                    <i class="fa-solid fa-file-lines mr-1"></i>說明｜叮嚀產生
-                </button>
-            </div>
+        </div>
+    </nav>
+
+    <!-- 主視覺 Banner -->
+    <header class="bg-gradient-to-r from-indigo-600 via-indigo-600 to-purple-700 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-10 text-center">
+            <p class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-medium mb-3">
+                W09 店面核心 × 算・查・說明工具整合版
+            </p>
+            <h1 class="text-3xl md:text-4xl font-bold tracking-wide mb-2">
+                <i class="fa-solid fa-paw mr-2"></i>喵汪星球寵物工作室
+            </h1>
+            <p class="text-indigo-100 text-sm md:text-base max-w-2xl mx-auto">
+                提供溫馨低敏的貓犬洗護服務，並整合「算、查、說明」日常照護小工具，讓飼主與毛孩更安心。
+            </p>
         </div>
     </header>
 
-    <main class="max-w-3xl w-full mx-auto px-4 py-6 flex-grow">
+    <main class="max-w-4xl w-full mx-auto px-4 py-8 flex-grow space-y-8">
 
-        <!-- 第一頁：算（洗剪吹價格試算器） -->
-        <section id="page-calc" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-            <div>
-                <span class="inline-block bg-orange-100 text-orange-700 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">算</span>
-                <h2 class="text-xl font-bold text-slate-800">洗剪吹價格試算器</h2>
-                <p class="text-slate-500 text-sm">選體型、毛長、要做哪些服務 → 算出總價</p>
+        <!-- 一、店面介紹（融合 W09 工作室名稱、服務項目、電話、地址） -->
+        <section id="store-info" class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <h2 class="text-xl font-bold text-indigo-600 flex items-center">
+                    <i class="fa-solid fa-store mr-2"></i>店面介紹與服務項目
+                </h2>
+                <span class="text-xs bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-medium">
+                    安心洗護・專業照護
+                </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">寵物體型</label>
-                    <select id="petSize" class="w-full p-2.5 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                        <option value="500">小型犬（10kg 以下）— $500 起</option>
-                        <option value="800">中型犬（10～20kg）— $800 起</option>
-                        <option value="1200">大型犬（20kg 以上）— $1,200 起</option>
-                        <option value="900">貓咪 — $900 起</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">毛長程度</label>
-                    <select id="furLength" class="w-full p-2.5 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                        <option value="0">短毛（+ $0）</option>
-                        <option value="150">中長毛（+ $150）</option>
-                        <option value="300">長毛 / 雙層毛（+ $300）</option>
-                    </select>
-                </div>
-            </div>
+            <!-- 說明控制在 300 字以內 -->
+            <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+                喵汪星球寵物工作室致力於打造溫馨、低壓力的毛孩照護空間，選用天然低敏洗護用品，陪伴狗狗與貓咪完成每一次舒適的清潔與護理。
+                <br><br>
+                <strong>【服務項目】</strong>貓犬精緻洗澡、造型剪毛與局部修剪、深層護毛與日常皮毛照護諮詢。
+            </p>
 
-            <div>
-                <label class="block text-sm font-medium text-slate-700 mb-2">要加購哪些服務？（可複選）</label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="service-item w-4 h-4 text-indigo-600" value="400" data-name="全身造型修剪"> 全身造型修剪（+$400）
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="service-item w-4 h-4 text-indigo-600" value="200" data-name="碳酸泉SPA護毛"> 碳酸泉SPA護毛（+$200）
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="service-item w-4 h-4 text-indigo-600" value="150" data-name="拆結處理"> 拆結處理（+$150）
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="service-item w-4 h-4 text-indigo-600" value="100" data-name="刷牙潔牙"> 刷牙潔牙（+$100）
-                    </label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-4 border-t border-slate-100 text-sm">
+                <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl">
+                    <i class="fa-solid fa-phone text-indigo-500"></i>
+                    <span><strong>聯絡電話：</strong>(02) 2345-6789</span>
                 </div>
-            </div>
-
-            <button onclick="calcPrice()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-3 rounded-xl transition">
-                立即試算總價
-            </button>
-
-            <div id="priceResult" class="hidden p-4 bg-indigo-50 border border-indigo-100 rounded-xl text-center">
-                <p class="text-sm text-indigo-600 mb-1">預估總費用</p>
-                <p class="text-3xl font-bold text-indigo-700" id="totalPriceText">$0</p>
-                <p class="text-xs text-slate-500 mt-1" id="priceDetailText"></p>
+                <div class="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl">
+                    <i class="fa-solid fa-location-dot text-indigo-500"></i>
+                    <span><strong>工作室地址：</strong>臺北市大安區健康路100號1樓</span>
+                </div>
             </div>
         </section>
 
-        <!-- 第二頁：查（狗貓禁食查詢表） -->
-        <section id="page-lookup" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+        <!-- 二、融合「算・查・說明」三大工具專區 -->
+        <section id="tools-hub" class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-6">
             <div>
-                <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">查</span>
-                <h2 class="text-xl font-bold text-slate-800">狗貓禁食查詢表</h2>
-                <p class="text-slate-500 text-sm">選一種食物 → 能不能吃、危險程度、吃到怎麼辦</p>
+                <h2 class="text-xl font-bold text-indigo-600 flex items-center mb-1">
+                    <i class="fa-solid fa-toolbox mr-2"></i>毛孩照護工具箱（算・查・說明）
+                </h2>
+                <p class="text-slate-500 text-sm">
+                    切換下方分頁使用「算（洗剪吹價格與年齡試算）」、「查（狗貓禁食查詢）」、「說明（美容叮嚀文字產生）」。
+                </p>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">請選擇食物</label>
-                <select id="foodSelect" onchange="lookupFood()" class="w-full p-2.5 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-sky-500 focus:outline-none">
-                    <option value="">-- 請選擇一種食物 --</option>
+            <!-- 三大工具分頁按鈕 -->
+            <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-xl text-sm font-bold">
+                <button type="button" onclick="switchTool('calc')" id="btn-calc"
+                        class="py-2.5 px-2 rounded-lg bg-white text-indigo-600 shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-calculator mr-1"></i>算（試算器）
+                </button>
+                <button type="button" onclick="switchTool('check')" id="btn-check"
+                        class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-indigo-600 transition cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass mr-1"></i>查（禁食表）
+                </button>
+                <button type="button" onclick="switchTool('guide-gen')" id="btn-guide-gen"
+                        class="py-2.5 px-2 rounded-lg text-slate-600 hover:text-indigo-600 transition cursor-pointer">
+                    <i class="fa-solid fa-file-pen mr-1"></i>說明（叮嚀稿）
+                </button>
+            </div>
+
+            <!-- 工具 1：算（洗剪吹價格試算 + 貓狗年齡換算） -->
+            <div id="tool-calc" class="space-y-6 pt-1">
+                <div class="p-5 rounded-2xl bg-orange-50/50 border border-orange-100 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-orange-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">算</span>
+                        <h3 class="font-bold text-slate-800 text-base">洗剪吹價格試算器</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">寵物體型 / 種類</label>
+                            <select id="calcType" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="600">小型犬（10kg 以下）— $600 起</option>
+                                <option value="900">中型犬（10～20kg）— $900 起</option>
+                                <option value="1000">貓咪 SPA 洗護 — $1,000 起</option>
+                                <option value="1500">全套大美容（含造型）— $1,500 起</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">加購項目</label>
+                            <select id="calcAddon" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="0">不加購（+ $0）</option>
+                                <option value="150">拆結護理（+ $150）</option>
+                                <option value="200">深層潤絲 / 護毛（+ $200）</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="runPriceCalc()"
+                            class="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-xl transition cursor-pointer">
+                        計算預估費用
+                    </button>
+
+                    <div id="priceOut" class="hidden p-3.5 bg-white rounded-xl border border-orange-200 text-sm">
+                        預估費用：<strong id="priceVal" class="text-lg text-indigo-600">$0</strong>
+                        <span id="priceNote" class="text-slate-500 ml-2"></span>
+                    </div>
+                </div>
+
+                <!-- 保留 W09 貓狗年齡換算器 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">算</span>
+                        <h3 class="font-bold text-slate-800 text-base">毛孩年齡換算器（狗 / 貓 → 人類歲數）</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">種類</label>
+                            <select id="ageSpecies" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                <option value="dog">狗狗 🐶</option>
+                                <option value="cat">貓咪 🐱</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-medium text-slate-700 mb-1">實際年齡（歲）</label>
+                            <input type="number" id="ageNum" min="0" max="30" step="0.5" value="2"
+                                   class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="flex items-end">
+                            <button type="button" onclick="runAgeCalc()"
+                                    class="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-medium rounded-xl transition cursor-pointer">
+                                換算歲數
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="ageOut" class="hidden p-3.5 bg-white rounded-xl border border-indigo-100 text-sm">
+                        相當於人類：<strong id="ageVal" class="text-xl text-indigo-600">0</strong> 歲
+                        <span id="ageStage" class="text-slate-500 ml-2"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 工具 2：查（狗貓禁食查詢表） -->
+            <div id="tool-check" class="hidden p-5 rounded-2xl bg-sky-50/60 border border-sky-100 space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">查</span>
+                    <h3 class="font-bold text-slate-800 text-base">狗貓禁食查詢表</h3>
+                </div>
+                <p class="text-xs text-slate-500">選擇食物，查詢是否可食用、危險程度與誤食建議。</p>
+
+                <select id="foodChoice" onchange="runFoodCheck()"
+                        class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                    <option value="">-- 請選擇食物 --</option>
                     <option value="chocolate">巧克力 / 可可</option>
                     <option value="grape">葡萄 / 葡萄乾</option>
-                    <option value="onion">洋蔥 / 大蒜 / 蔥</option>
-                    <option value="xylitol">木糖醇（無糖口香糖/甜點）</option>
+                    <option value="onion">洋蔥 / 青蔥 / 大蒜</option>
                     <option value="apple">蘋果（去籽去核）</option>
-                    <option value="chicken">水煮雞胸肉（無調味）</option>
+                    <option value="chicken">無調味水煮雞胸肉</option>
                 </select>
+
+                <div id="foodOut" class="hidden p-4 bg-white rounded-xl border border-sky-200 space-y-1.5 text-sm">
+                    <div class="flex items-center justify-between">
+                        <strong id="foodTitle" class="text-base text-slate-800"></strong>
+                        <span id="foodBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <p><strong>食用建議：</strong><span id="foodCanEat"></span></p>
+                    <p><strong>說明：</strong><span id="foodReason"></span></p>
+                    <p><strong>誤食處理：</strong><span id="foodFix"></span></p>
+                </div>
             </div>
 
-            <div id="foodResult" class="hidden p-5 rounded-xl border space-y-2">
-                <div class="flex items-center justify-between">
-                    <h3 id="foodName" class="text-lg font-bold"></h3>
-                    <span id="foodLevel" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+            <!-- 工具 3：說明（美容後叮嚀說明產生器） -->
+            <div id="tool-guide-gen" class="hidden p-5 rounded-2xl bg-purple-50/60 border border-purple-100 space-y-4">
+                <div class="flex items-center gap-2">
+                    <span class="bg-purple-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">說明</span>
+                    <h3 class="font-bold text-slate-800 text-base">美容後叮嚀說明產生器</h3>
                 </div>
-                <p class="text-sm"><strong>能不能吃：</strong><span id="foodStatus"></span></p>
-                <p class="text-sm"><strong>說明與風險：</strong><span id="foodDesc"></span></p>
-                <p class="text-sm"><strong>不小心吃到怎麼辦：</strong><span id="foodAction"></span></p>
+                <p class="text-xs text-slate-500">輸入毛孩名字與照護重點，一鍵產生可複製傳給飼主的說明文字。</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">毛孩名字</label>
+                        <input type="text" id="notePetName" value="麻糬"
+                               class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-slate-700 mb-1">重點叮嚀</label>
+                        <select id="notePoint" class="w-full p-2.5 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none">
+                            <option value="今天完成洗護，回家請保持環境通風並留意保暖。">洗護後保暖與通風</option>
+                            <option value="今天有修剪毛髮，這幾天請留意皮膚有無泛紅或舔咬。">修剪後皮膚觀察</option>
+                            <option value="今天表現很棒，回家記得多喝水與充分休息。">補充水分與休息</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" onclick="runNoteGen()"
+                        class="px-5 py-2.5 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium rounded-xl transition cursor-pointer">
+                    產生說明文字
+                </button>
+
+                <div id="noteOut" class="hidden space-y-2">
+                    <textarea id="noteArea" rows="4"
+                              class="w-full p-3 bg-white border border-purple-200 rounded-xl text-sm leading-relaxed focus:outline-none"></textarea>
+                    <button type="button" onclick="copyNoteText()"
+                            class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium rounded-lg transition cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i>複製說明文字
+                    </button>
+                </div>
             </div>
         </section>
 
-        <!-- 第三頁：說明（剃毛後叮嚀產生器） -->
-        <section id="page-text" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-            <div>
-                <span class="inline-block bg-purple-100 text-purple-700 text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">說明</span>
-                <h2 class="text-xl font-bold text-slate-800">剃毛後叮嚀產生器</h2>
-                <p class="text-slate-500 text-sm">勾今天做了什麼 → 產生一段傳給飼主的注意事項</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">毛孩名字</label>
-                    <input type="text" id="petNameInput" value="寶貝" class="w-full p-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none">
+        <!-- 三、衛教專區（融合 W09 二則健康衛教） -->
+        <section id="health-care" class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+            <h2 class="text-xl font-bold text-indigo-600 flex items-center">
+                <i class="fa-solid fa-heart-pulse mr-2"></i>寵物衛教健康專區
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-amber-50 rounded-xl border border-amber-100">
+                    <h3 class="font-bold text-amber-900 mb-1.5">衛教一：狗狗水分補充重要性</h3>
+                    <p class="text-sm text-amber-900/85 leading-relaxed">
+                        成犬每天每公斤體重建議攝取約 50～60 ml 水分。飲水不足容易增加泌尿道與腎臟負擔，建議多處擺放乾淨飲水或適量拌入濕食。
+                    </p>
                 </div>
-                <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">美容狀態</label>
-                    <select id="moodSelect" class="w-full p-2.5 border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-purple-500 focus:outline-none">
-                        <option value="今天非常乖巧配合，順利完成！">乖巧配合</option>
-                        <option value="過程稍微有點緊張，但我們有放慢速度安撫。">稍微緊張</option>
-                        <option value="局部有較明顯打結，已經細心處理完成。">有處理打結</option>
-                    </select>
+                <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-100">
+                    <h3 class="font-bold text-emerald-900 mb-1.5">衛教二：貓咪定期梳毛與毛球預防</h3>
+                    <p class="text-sm text-emerald-900/85 leading-relaxed">
+                        貓咪理毛容易吞入廢毛，建議長毛貓每日、短毛貓每週定期梳毛，有助減少廢毛堆積與毛球不適。
+                    </p>
                 </div>
             </div>
+        </section>
 
-            <div>
-                <label class="block text-sm font-medium text-slate-700 mb-2">今天做了哪些項目？（可複選）</label>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="care-item w-4 h-4 text-purple-600" value="大美容剃毛（回家請留意保暖，避免長時間直吹冷氣或太陽曝曬）" checked> 大美容剃毛
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="care-item w-4 h-4 text-purple-600" value="剃腳底毛（這兩天請留意有無頻繁舔腳情形）"> 剃腳底毛
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="care-item w-4 h-4 text-purple-600" value="耳朵清潔（回家保持耳道乾燥，避免水氣進入）"> 耳朵清潔
-                    </label>
-                    <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
-                        <input type="checkbox" class="care-item w-4 h-4 text-purple-600" value="修剪指甲（若在磁磚地奔跑請稍微注意止滑）"> 修剪指甲
-                    </label>
-                </div>
-            </div>
-
-            <button onclick="generateCareText()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 rounded-xl transition">
-                產生叮嚀文字
-            </button>
-
-            <div id="textResultBox" class="hidden space-y-2">
-                <textarea id="generatedText" rows="6" class="w-full p-3 border border-purple-200 bg-purple-50/50 rounded-xl text-sm leading-relaxed focus:outline-none"></textarea>
-                <button onclick="copyText()" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium py-2.5 rounded-xl transition">
-                    <i class="fa-regular fa-copy mr-1"></i>一鍵複製文字
-                </button>
+        <!-- 四、價目表（融合 W09 服務價目表） -->
+        <section id="price-list" class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+            <h2 class="text-xl font-bold text-indigo-600 flex items-center">
+                <i class="fa-solid fa-tags mr-2"></i>服務價目表
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700">
+                            <th class="p-3 rounded-l-xl">服務項目</th>
+                            <th class="p-3">適用對象</th>
+                            <th class="p-3 rounded-r-xl text-right">費用（NTD）</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr>
+                            <td class="p-3 font-medium">基礎洗護方案</td>
+                            <td class="p-3 text-slate-500">小型犬（10kg 以下）</td>
+                            <td class="p-3 text-right font-bold text-indigo-600">$600 起</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">基礎洗護方案</td>
+                            <td class="p-3 text-slate-500">中型犬（10～20kg）</td>
+                            <td class="p-3 text-right font-bold text-indigo-600">$900 起</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">貓咪專屬 SPA 洗護</td>
+                            <td class="p-3 text-slate-500">不限品種貓咪</td>
+                            <td class="p-3 text-right font-bold text-indigo-600">$1,000 起</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">全套大美容（含造型）</td>
+                            <td class="p-3 text-slate-500">小型犬 / 中型犬</td>
+                            <td class="p-3 text-right font-bold text-indigo-600">$1,500 起</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
 
     </main>
 
     <footer class="bg-slate-800 text-slate-400 py-4 text-center text-xs">
-        <p>© 2026 喵汪星球寵物工作室 ｜ 算・查・說明 整合版</p>
+        <p>© 2026 喵汪星球寵物工作室 ｜ 店面介紹 × 算・查・說明</p>
     </footer>
 
     <script>
-        function switchTab(tab) {
-            ['calc', 'lookup', 'text'].forEach(id => {
-                document.getElementById(`page-${id}`).classList.add('hidden');
-                const btn = document.getElementById(`tab-${id}`);
-                btn.className = 'py-2 rounded-lg text-white hover:bg-indigo-500/50 transition';
+        function switchTool(name) {
+            ['calc', 'check', 'guide-gen'].forEach(key => {
+                document.getElementById(`tool-${key}`).classList.add('hidden');
+                document.getElementById(`btn-${key}`).className =
+                    'py-2.5 px-2 rounded-lg text-slate-600 hover:text-indigo-600 transition cursor-pointer';
             });
-            document.getElementById(`page-${tab}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            activeBtn.className = 'py-2 rounded-lg bg-white text-indigo-600 shadow-sm transition';
+            document.getElementById(`tool-${name}`).classList.remove('hidden');
+            document.getElementById(`btn-${name}`).className =
+                'py-2.5 px-2 rounded-lg bg-white text-indigo-600 shadow-sm transition cursor-pointer';
         }
 
-        function calcPrice() {
-            const sizeSelect = document.getElementById('petSize');
-            const furSelect = document.getElementById('furLength');
-            let total = parseInt(sizeSelect.value) + parseInt(furSelect.value);
-            const selected = [];
-            document.querySelectorAll('.service-item:checked').forEach(el => {
-                total += parseInt(el.value);
-                selected.push(el.dataset.name);
-            });
-            document.getElementById('totalPriceText').textContent = `$${total.toLocaleString()}`;
-            document.getElementById('priceDetailText').textContent = selected.length
-                ? `已含加購：${selected.join('、')}`
-                : '僅含基礎洗護（未加購其他項目）';
-            document.getElementById('priceResult').classList.remove('hidden');
+        function runPriceCalc() {
+            const base = parseInt(document.getElementById('calcType').value, 10);
+            const addon = parseInt(document.getElementById('calcAddon').value, 10);
+            const total = base + addon;
+            document.getElementById('priceVal').textContent = `$${total.toLocaleString()}`;
+            document.getElementById('priceNote').textContent = addon > 0 ? `(含加購 $${addon})` : '(未加購項目)';
+            document.getElementById('priceOut').classList.remove('hidden');
         }
 
-        const foodData = {
-            chocolate: { name: '巧克力 / 可可', level: '高危險', badge: 'bg-red-100 text-red-700', box: 'bg-red-50 border-red-200', status: '絕對不能吃', desc: '含有可可鹼與咖啡因，可能導致嘔吐、心律不整甚至抽搐。', action: '請記下吃下的重量與巧克力濃度，立即聯繫獸醫。' },
-            grape: { name: '葡萄 / 葡萄乾', level: '高危險', badge: 'bg-red-100 text-red-700', box: 'bg-red-50 border-red-200', status: '絕對不能吃', desc: '少量即可能引發急性腎衰竭，狗與貓都需嚴格避免。', action: '不要自行催吐，請盡快攜帶毛孩就醫檢查。' },
-            onion: { name: '洋蔥 / 大蒜 / 蔥', level: '高危險', badge: 'bg-red-100 text-red-700', box: 'bg-red-50 border-red-200', status: '絕對不能吃', desc: '會破壞紅血球造成溶血性貧血，煮熟後一樣有毒。', action: '觀察有無精神萎靡、尿液變深，並儘速聯絡獸醫。' },
-            xylitol: { name: '木糖醇（無糖口香糖/甜點）', level: '極高危險', badge: 'bg-red-100 text-red-700', box: 'bg-red-50 border-red-200', status: '絕對不能吃', desc: '會讓狗狗血糖急速下降並可能造成肝臟損傷。', action: '屬於急診狀況，請馬上送醫並帶上外包裝。' },
-            apple: { name: '蘋果（去籽去核）', level: '安全', badge: 'bg-emerald-100 text-emerald-700', box: 'bg-emerald-50 border-emerald-200', status: '可適量食用', desc: '果肉富含水分與纖維，但果核與籽含有微量毒素，務必完全去除。', action: '切小塊當作偶爾的零食即可，不需過度擔心。' },
-            chicken: { name: '水煮雞胸肉（無調味）', level: '安全', badge: 'bg-emerald-100 text-emerald-700', box: 'bg-emerald-50 border-emerald-200', status: '可適量食用', desc: '優質低脂蛋白質來源，但不可加鹽、胡椒或任何調味料。', action: '作為正餐配料或獎勵皆適合，注意總熱量不超標。' }
+        function runAgeCalc() {
+            const species = document.getElementById('ageSpecies').value;
+            const age = parseFloat(document.getElementById('ageNum').value);
+            if (isNaN(age) || age < 0 || age > 30) {
+                alert('請輸入 0～30 之間的有效年齡！');
+                return;
+            }
+            let human = 0;
+            if (age === 0) human = 0;
+            else if (age <= 1) human = Math.round(age * 15);
+            else if (age <= 2) human = Math.round(15 + (age - 1) * 9);
+            else human = Math.round(24 + (age - 2) * (species === 'dog' ? 5 : 4));
+
+            document.getElementById('ageVal').textContent = human;
+            document.getElementById('ageStage').textContent = age < 1 ? '幼年階段' : age < 7 ? '成健階段' : '熟齡照護階段';
+            document.getElementById('ageOut').classList.remove('hidden');
+        }
+
+        const foods = {
+            chocolate: { title: '巧克力 / 可可', badge: '高風險', badgeCls: 'bg-red-100 text-red-700', canEat: '不可食用', reason: '含可可鹼與咖啡因，可能引起嘔吐、心律異常。', fix: '請盡速聯繫獸醫並記錄攝取量。' },
+            grape: { title: '葡萄 / 葡萄乾', badge: '高風險', badgeCls: 'bg-red-100 text-red-700', canEat: '不可食用', reason: '可能影響腎臟功能，狗貓皆須避免。', fix: '請儘速帶往動物醫院評估。' },
+            onion: { title: '洋蔥 / 青蔥 / 大蒜', badge: '高風險', badgeCls: 'bg-red-100 text-red-700', canEat: '不可食用', reason: '可能傷害紅血球，熟食亦具風險。', fix: '觀察精神與尿色變化，必要時就醫。' },
+            apple: { title: '蘋果（去籽去核）', badge: '安全', badgeCls: 'bg-emerald-100 text-emerald-700', canEat: '可適量食用', reason: '果肉含水分與纖維，但籽與核需去除。', fix: '切小塊少量餵食即可。' },
+            chicken: { title: '無調味水煮雞胸肉', badge: '安全', badgeCls: 'bg-emerald-100 text-emerald-700', canEat: '可適量食用', reason: '低脂蛋白質來源，避免鹽分與調味料。', fix: '適量搭配主食或獎勵即可。' }
         };
 
-        function lookupFood() {
-            const key = document.getElementById('foodSelect').value;
-            const box = document.getElementById('foodResult');
-            if (!key) { box.classList.add('hidden'); return; }
-            const info = foodData[key];
-            box.className = `p-5 rounded-xl border space-y-2 ${info.box}`;
-            document.getElementById('foodName').textContent = info.name;
-            const badge = document.getElementById('foodLevel');
-            badge.textContent = info.level;
-            badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${info.badge}`;
-            document.getElementById('foodStatus').textContent = info.status;
-            document.getElementById('foodDesc').textContent = info.desc;
-            document.getElementById('foodAction').textContent = info.action;
+        function runFoodCheck() {
+            const key = document.getElementById('foodChoice').value;
+            const out = document.getElementById('foodOut');
+            if (!key) { out.classList.add('hidden'); return; }
+            const f = foods[key];
+            document.getElementById('foodTitle').textContent = f.title;
+            const badge = document.getElementById('foodBadge');
+            badge.textContent = f.badge;
+            badge.className = `text-xs font-bold px-2.5 py-0.5 rounded-full ${f.badgeCls}`;
+            document.getElementById('foodCanEat').textContent = f.canEat;
+            document.getElementById('foodReason').textContent = f.reason;
+            document.getElementById('foodFix').textContent = f.fix;
+            out.classList.remove('hidden');
         }
 
-        function generateCareText() {
-            const name = document.getElementById('petNameInput').value.trim() || '寶貝';
-            const mood = document.getElementById('moodSelect').value;
-            const items = [];
-            document.querySelectorAll('.care-item:checked').forEach(el => items.push(`• ${el.value}`));
-            const text = `【喵汪星球寵物工作室｜美容後小叮嚀】\n\n哈囉！「${name}」今天已經完成美容囉，${mood}\n\n今日項目與回家注意事項：\n${items.length ? items.join('\n') : '• 今日完成基礎清潔與照護，回家記得多補充水分並好好休息。'}\n\n有任何皮膚或毛髮狀況歡迎隨時私訊我們，感謝您的信任！`;
-            document.getElementById('generatedText').value = text;
-            document.getElementById('textResultBox').classList.remove('hidden');
+        function runNoteGen() {
+            const pet = document.getElementById('notePetName').value.trim() || '毛孩';
+            const point = document.getElementById('notePoint').value;
+            document.getElementById('noteArea').value =
+                `【喵汪星球寵物工作室】您好！${pet} 今天已完成服務，${point} 若有任何照護問題歡迎隨時與我們聯繫（(02) 2345-6789）。`;
+            document.getElementById('noteOut').classList.remove('hidden');
         }
 
-        function copyText() {
-            const textarea = document.getElementById('generatedText');
-            textarea.select();
-            navigator.clipboard.writeText(textarea.value);
-            alert('已複製叮嚀文字，可以直接貼到 LINE 傳給飼主！');
+        function copyNoteText() {
+            const area = document.getElementById('noteArea');
+            area.select();
+            navigator.clipboard.writeText(area.value);
+            alert('已複製說明文字！');
         }
     </script>
 </body>
